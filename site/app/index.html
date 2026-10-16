@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitat World · Explore</title>
+  <meta name="description" content="Explore a species-eye map of Earth: every hex hosts a mini-game built from the bird calls recorded there.">
+  <meta name="theme-color" content="#07110d">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "h3-js": "../vendor/h3-js.js" } }</script>
+  <script src="../vendor/cesium/Cesium.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#hud">Skip to controls</a>
+  <div id="globe" role="application" aria-label="Interactive globe. Click a hexagon to open it."></div>
+
+  <div id="boot" role="status" aria-live="polite">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9"/></svg>
+    <p data-boot-msg>Loading the planet…</p>
+    <button class="btn" data-boot-retry hidden>Try again</button>
+  </div>
+
+  <aside id="hud" class="panel" aria-label="World controls">
+    <header class="brand">
+      <a href="../" class="brand-mark" aria-label="Habitat World home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9"/></svg>
+      </a>
+      <div>
+        <h1>Habitat World</h1>
+        <p>A species-eye map of Earth. Every hex can host a game built from the sounds recorded there.</p>
+      </div>
+      <button class="icon" id="help-btn" aria-label="How it works (?)" title="How it works (?)">?</button>
+    </header>
+
+    <div class="demo-banner" id="demo-banner" hidden>
+      <span>Demo mode: this world lives in your browser.</span>
+      <button class="btn small" id="reset-btn">Reset</button>
+    </div>
+
+    <dl class="stats" id="stats">
+      <div><dt>Detections</dt><dd data-k="detections">–</dd></div>
+      <div><dt>Cells with data</dt><dd data-k="cellsWithData">–</dd></div>
+      <div><dt>Experiences</dt><dd data-k="cellsWithExperiences">–</dd></div>
+      <div><dt>Player labels</dt><dd data-k="labels">–</dd></div>
+    </dl>
+
+    <div class="row">
+      <button class="btn primary grow" id="surprise-btn">🎲 Surprise me</button>
+    </div>
+
+    <ul class="legend">
+      <li><i class="sw live"></i>Cell with a live experience</li>
+      <li><i class="sw await"></i>Data recorded, experience not generated yet</li>
+      <li><i class="sw region"></i>Overview hex, shaded by species richness</li>
+    </ul>
+
+    <label class="field">
+      <span>Fly to a sensor site</span>
+      <select id="sites"><option value="">Choose a site…</option></select>
+    </label>
+
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" id="live"><span></span>Simulate live sensors</label>
+      <label class="switch"><input type="checkbox" id="hear"><span></span>Hear live detections</label>
+    </div>
+
+    <label class="field">
+      <span>Base map</span>
+      <select id="imagery">
+        <option value="satellite">Satellite (Esri, online)</option>
+        <option value="osm">Map (OpenStreetMap, online)</option>
+        <option value="offline">Offline (Natural Earth, bundled)</option>
+      </select>
+    </label>
+
+    <p class="hint">Zoom in and click any hex, or anywhere on land: every place on Earth has a grid reference.</p>
+  </aside>
+
+  <aside id="cell-panel" class="panel" aria-label="Selected cell" tabindex="-1" hidden></aside>
+
+  <div id="toasts" role="log" aria-live="polite" aria-label="Live detections"></div>
+
+  <div id="onboarding" class="overlay" hidden>
+    <section class="dialog onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-title">
+      <p class="eyebrow">Welcome</p>
+      <h2 id="ob-title">Hear the planet, one hex at a time</h2>
+      <ol class="steps">
+        <li><b>Pick a place.</b> Choose a sensor site, or zoom in anywhere. The Earth is tiled with hexagons, and each one has a permanent address.</li>
+        <li><b>Open a green hex.</b> It hosts games generated from the real bird calls recorded inside it. Orange hexes have data waiting for a game: generate one.</li>
+        <li><b>Put headphones on.</b> Stand in the soundscape, find birds by ear, and name the calls. Your answers help verify the scientific record.</li>
+      </ol>
+      <div class="row">
+        <button class="btn primary" data-ob="tour">Take me to a forest</button>
+        <button class="btn" data-ob="close">Explore on my own</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="experience" class="overlay" hidden>
+    <div class="exp-frame" role="dialog" aria-modal="true" aria-labelledby="exp-title">
+      <header>
+        <div>
+          <p class="eyebrow" id="exp-eyebrow"></p>
+          <h2 id="exp-title"></h2>
+        </div>
+        <button class="icon" id="exp-close" aria-label="Close experience">✕</button>
+      </header>
+      <div id="exp-root"></div>
+    </div>
+  </div>
+</body>
+</html>

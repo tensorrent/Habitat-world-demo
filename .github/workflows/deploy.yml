@@ -1,0 +1,59 @@
+name: Deploy demo
+
+# site/ is written by the Habitat World pipeline in the (private) source repo
+# after lint, unit, integration and end-to-end tests pass. This workflow
+# re-verifies the build, deploys it to GitHub Pages and checks the live site.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish gate (files, links, obfuscation, no source maps)
+        run: node scripts/verify-site.mjs site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Smoke-test the live site
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          for path in "" "app/" "landing.js" "app/app.js" "app/experiences/soundscape.js" "vendor/cesium/Cesium.js" "assets/og.jpg"; do
+            curl -fsS --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null -w "%{http_code}  ${URL}${path}\n" "${URL}${path}"
+          done
+          curl -fsS "${URL}" | grep -q "<title>Habitat World</title>"
+          curl -fsS "${URL}build.json"

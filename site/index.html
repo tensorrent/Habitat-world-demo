@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitat World</title>
+  <meta name="description" content="A species-eye map of Earth. Acoustic biodiversity surveys become a living world of mini-games, one hexagon at a time, and every answer players give helps verify the science.">
+  <meta name="theme-color" content="#07110d">
+  <meta property="og:title" content="Habitat World: hear the planet, one hex at a time">
+  <meta property="og:description" content="Acoustic biodiversity data bound to a global hex grid, turned into games that help verify the scientific record.">
+  <meta property="og:image" content="https://tensorrent.github.io/Habitat-world-demo/assets/og.jpg">
+  <meta property="og:url" content="https://tensorrent.github.io/Habitat-world-demo/">
+  <link rel="canonical" href="https://tensorrent.github.io/Habitat-world-demo/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="landing.css">
+  <script type="importmap">{ "imports": { "h3-js": "./vendor/h3-js.js" } }</script>
+  <script type="module" src="landing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="./" aria-label="Habitat World home">
+        <img src="assets/icon.svg" alt="" width="28" height="28">
+        <span>Habitat World</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#science">For science</a>
+        <a href="#developers">Developers</a>
+        <a class="btn primary" href="app/">Launch the world</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Working prototype</p>
+          <h1>Hear the planet, <span class="accent">one hex at a time.</span></h1>
+          <p class="lede">Habitat World turns acoustic biodiversity surveys into a living map of Earth. Every hexagon hosts games built from the bird calls recorded inside it, and every answer players give helps verify the science.</p>
+          <div class="cta-row">
+            <a class="btn primary big" href="app/">Explore the world <span aria-hidden="true">→</span></a>
+            <a class="btn ghost big" href="app/?tour=1">Take the 2-minute tour</a>
+          </div>
+          <p class="fine">Best in Chrome or Edge, on desktop or mobile. Headphones recommended.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg id="hexfield" viewBox="0 0 520 460" role="presentation"></svg>
+          <div class="float-card fc-1"><span class="pulse"></span> Cuckoo · 91% · Knepp Wildland</div>
+          <div class="float-card fc-2">✅ Record verified by 2 players</div>
+          <div class="float-card fc-3">🔒 Bittern · location generalised</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Live numbers from the world">
+      <div class="wrap stats-grid">
+        <div><strong data-stat="detections">1,800+</strong><span>acoustic detections</span></div>
+        <div><strong data-stat="species">12</strong><span>species</span></div>
+        <div><strong data-stat="cellsWithData">50+</strong><span>hexes with data</span></div>
+        <div><strong data-stat="cellsWithExperiences">35+</strong><span>live experiences</span></div>
+        <div><strong data-stat="labels">400+</strong><span>player labels</span></div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>From a microphone in a reedbed to a game in your browser</h2>
+        <ol class="flow">
+          <li>
+            <span class="flow-icon" aria-hidden="true">🎙️</span>
+            <h3>Listen</h3>
+            <p>Hyper-sensitive recorders capture the soundscape. Human speech and background noise are removed <em>on the device</em>, before anything is uploaded.</p>
+          </li>
+          <li>
+            <span class="flow-icon" aria-hidden="true">⬡</span>
+            <h3>Locate</h3>
+            <p>Each detection is pinned to an <a href="https://h3geo.org" rel="noopener">H3</a> hexagon, a permanent grid reference that works anywhere on Earth, from 5 km² cells up to whole regions.</p>
+          </li>
+          <li>
+            <span class="flow-icon" aria-hidden="true">🎮</span>
+            <h3>Play</h3>
+            <p>An API reads what was heard in a hex and generates its mini-games: a 3D soundscape to explore by ear, and call-identification challenges.</p>
+          </li>
+          <li>
+            <span class="flow-icon" aria-hidden="true">🔬</span>
+            <h3>Verify</h3>
+            <p>Recordings the AI was unsure about become science rounds. When players agree, the record is verified, and it exports as Darwin Core for GBIF.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section showcase">
+      <div class="wrap">
+        <p class="kicker">Inside a hex</p>
+        <h2>Every cell is its own experience</h2>
+        <div class="show-grid">
+          <figure>
+            <img src="assets/soundscape.jpg" alt="Soundscape experience: a radar showing birds placed around the listener, with a live spectrogram" loading="lazy" width="1200" height="750">
+            <figcaption><b>Soundscape.</b> Stand in the middle of the hex and hear every species placed where the sensors heard it. Turn your head, then find hidden birds by ear.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/name-that-call.jpg" alt="Name that call game: a play button, spectrogram and four species to choose from" loading="lazy" width="1200" height="750">
+            <figcaption><b>Name that call.</b> Identify real detections from the hex. Science rounds use uncertain recordings, so your answer becomes a label on the record.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cell.jpg" alt="A selected hexagon over satellite imagery with its panel listing experiences and species" loading="lazy" width="1200" height="750">
+            <figcaption><b>Generated by API.</b> Orange hexes have data but no game yet. One call reads the data, picks templates and publishes a versioned manifest.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="science" class="section">
+      <div class="wrap">
+        <p class="kicker">Built for real conservation work</p>
+        <h2>Fun to play, careful with the data</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>🗣️ Speech never leaves the sensor</h3>
+            <p>The ingest API rejects any clip that hasn't passed on-device human-speech removal. The "raw microphone" toggle in each soundscape shows what gets filtered out.</p>
+          </article>
+          <article class="card">
+            <h3>🔒 Rare species stay safe</h3>
+            <p>Bitterns, curlews and nightingales are never shown at hex level. Their locations are generalised to ~250 km², because precise records of rare birds are a poaching risk.</p>
+          </article>
+          <article class="card">
+            <h3>✅ People verify the AI</h3>
+            <p>Low-confidence detections go to players. Two agreeing labels verify a record and can overrule the classifier, and the machine's original guess is kept for audit.</p>
+          </article>
+          <article class="card">
+            <h3>📦 Science-ready exports</h3>
+            <p>Every hex exports Darwin Core CSV, the biodiversity standard used by GBIF, with verification status, uncertainty and generalisation notes on each record.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audiences">
+      <div class="wrap">
+        <p class="kicker">Who it's for</p>
+        <div class="aud-grid">
+          <div><h3>Players & classrooms</h3><p>Learn birdsong in the place it was recorded, and see your answers improve a real dataset.</p></div>
+          <div><h3>Ecologists</h3><p>Turn hours of unlabelled audio into verified records, with every label's provenance kept.</p></div>
+          <div><h3>Conservation partners</h3><p>A public window onto your survey that never exposes sensitive locations or recorded voices.</p></div>
+          <div><h3>Game studios</h3><p>Claim a hex and ship an experience: one ES module with a <code>mount(ctx)</code> function, bound to that hex's data.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="developers" class="section dev">
+      <div class="wrap dev-grid">
+        <div>
+          <p class="kicker">For developers</p>
+          <h2>A hex is a manifest</h2>
+          <p>What a hex hosts is data, not code baked into the client. Generate a manifest from the hex's recordings, or author one by hand, and the world loads the listed modules on demand.</p>
+          <ul class="ticks">
+            <li><code>POST /api/cells/:cell/generate</code> builds a versioned, content-hashed manifest</li>
+            <li><code>POST /api/observations</code> ingests detections (privacy gate enforced)</li>
+            <li><code>POST /api/labels</code> records answers and runs consensus</li>
+            <li><code>GET /api/export/dwc.csv</code> exports Darwin Core</li>
+          </ul>
+          <p><a class="btn ghost" href="https://github.com/tensorrent/Habitat-world-demo" rel="noopener">About this demo on GitHub ↗</a></p>
+        </div>
+        <pre class="code" aria-label="Example cell manifest"><code><span class="c">// GET /api/cells/87194a475ffffff/manifest</span>
+{
+  <span class="k">"cell"</span>: <span class="s">"87194a475ffffff"</span>,
+  <span class="k">"place"</span>: { <span class="k">"name"</span>: <span class="s">"Knepp Wildland"</span> },
+  <span class="k">"experiences"</span>: [
+    { <span class="k">"template"</span>: <span class="s">"soundscape"</span>,
+      <span class="k">"module"</span>: <span class="s">"/experiences/soundscape.js"</span> },
+    { <span class="k">"template"</span>: <span class="s">"listen-identify"</span>,
+      <span class="k">"params"</span>: { <span class="k">"rounds"</span>: 6, <span class="k">"reviewRounds"</span>: 2 } }
+  ],
+  <span class="k">"basedOn"</span>: { <span class="k">"detections"</span>: 48, <span class="k">"needsReview"</span>: 12 },
+  <span class="k">"version"</span>: 3,
+  <span class="k">"contentHash"</span>: <span class="s">"sha256:9f2c…"</span>
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap final-inner">
+        <h2>Put your headphones on</h2>
+        <p>The world is live in your browser. No sign-up, no install.</p>
+        <a class="btn primary big" href="app/">Launch Habitat World <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <p><b>Habitat World</b> is a prototype. Sensor sites are real places; the sensors, detections and bird calls in this demo are simulated stand-ins until partner recordings are connected.</p>
+      <p>Built with <a href="https://cesium.com/platform/cesiumjs/" rel="noopener">CesiumJS</a> and <a href="https://h3geo.org" rel="noopener">H3</a>. Imagery © Esri and contributors, © OpenStreetMap contributors, Natural Earth. <span data-mode-note></span></p>
+    </div>
+  </footer>
+</body>
+</html>
