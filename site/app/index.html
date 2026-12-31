@@ -6,9 +6,64 @@
   <title>Habitat World · Explore</title>
   <meta name="description" content="Explore a species-eye map of Earth: every hex hosts a mini-game built from the bird calls recorded there.">
   <meta name="theme-color" content="#07110d">
+  <link rel="canonical" href="https://tensorrent.github.io/Habitat-world-demo/app/">
+  <meta property="og:title" content="Habitat World: explore the map">
+  <meta property="og:description" content="Open a hex on the globe and play the games generated from its bird calls. A prototype with simulated recordings.">
+  <meta property="og:image" content="https://tensorrent.github.io/Habitat-world-demo/assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/cesium/Widgets/widgets.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Runs before the app. If the globe can't start, the loading screen says why instead of spinning for ever.
+    (function () {
+      // storage blocked (private modes, cookie settings): the app copes with none, but not with a throw
+      try { localStorage; } catch (e) { try { Object.defineProperty(window, 'localStorage', { value: null, configurable: true }); } catch (e2) {} }
+      var stuck = false;
+      function q(s) { return document.querySelector(s); }
+      function stop(text) {
+        if (stuck || document.body.dataset.ready || window.habitat) return;
+        stuck = true;
+        q('#boot').dataset.stuck = '';
+        q('[data-boot-msg]').textContent = text;
+        q('[data-boot-retry]').hidden = false;
+        q('[data-boot-retry]').onclick = function () { location.reload(); };
+        q('[data-boot-home]').hidden = false;
+        q('#globe').hidden = true; // Cesium leaves its own error panel in here, out of sight behind this one
+        q('#hud').inert = true;
+      }
+      function webgl() {
+        try {
+          var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+          if (!gl) return false;
+          var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+          return true;
+        } catch (e) { return false; }
+      }
+      var NO_GL = 'This browser can’t draw the 3D globe: WebGL is switched off or not supported here. Turn on hardware acceleration in your browser’s settings, or open this page in current Chrome or Edge.';
+      addEventListener('error', function (e) {
+        if (!document.body) return;
+        var t = e.target;
+        if (t && t.tagName === 'SCRIPT') stop('Part of the world didn’t download. Check your connection, then try again.');
+        else if (e.error && /\/(app|vendor)\//.test(e.filename || '')) stop(webgl() ? 'The globe couldn’t start (' + (e.error.message || 'unknown error') + '). Try again, or use current Chrome or Edge.' : NO_GL);
+      }, true);
+      addEventListener('DOMContentLoaded', function () {
+        if (!webgl()) stop(NO_GL);
+        setTimeout(function () { if (!stuck && !document.body.dataset.ready && q('[data-boot-retry]').hidden) q('[data-boot-msg]').textContent = 'Still loading. The globe is a big download the first time.'; }, 10000);
+
+        // Keyboard and screen-reader way into a hex: the globe itself needs a pointer.
+        var sites = q('#sites'), open = q('#open-site');
+        sites.addEventListener('change', function () { open.hidden = !sites.value; });
+        open.addEventListener('click', function () {
+          if (!window.habitat) return;
+          var best = Array.from(window.habitat.state.cells.values()).filter(function (c) { return c.station === sites.value; })
+            .sort(function (a, b) { return (b.hasExperience - a.hasExperience) || (b.detections - a.detections); })[0];
+          if (best) window.habitat.openCell(best.cell, { fly: true }).then(function () { q('#cell-panel').focus({ preventScroll: true }); });
+        });
+      });
+    })();
+  </script>
   <script type="importmap">{ "imports": { "h3-js": "../vendor/h3-js.js" } }</script>
   <script src="../vendor/cesium/Cesium.js" defer></script>
   <script type="module" src="app.js"></script>
@@ -21,6 +76,8 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9"/></svg>
     <p data-boot-msg>Loading the planet…</p>
     <button class="btn" data-boot-retry hidden>Try again</button>
+    <a href="../" data-boot-home hidden>Back to the Habitat World page</a>
+    <noscript><style>#boot svg,[data-boot-msg]{display:none}</style><p>The map needs JavaScript. Turn it on for this site and reload.</p></noscript>
   </div>
 
   <aside id="hud" class="panel" aria-label="World controls">
@@ -61,6 +118,7 @@
       <span>Fly to a sensor site</span>
       <select id="sites"><option value="">Choose a site…</option></select>
     </label>
+    <button class="btn small" id="open-site" hidden>Open a hex at this site</button>
 
     <div class="toggles">
       <label class="switch"><input type="checkbox" id="live"><span></span>Simulate live sensors</label>

@@ -38,6 +38,7 @@ smoke test → publish-demo                            │ deploy.yml: verify �
 | `site/` | The built site, deployed as-is. **Do not edit by hand**: every publish replaces it |
 | `site/build.json` | Version and source commit of the current build |
 | `scripts/verify-site.mjs` | The publish gate: required files, every link resolves, first-party code is obfuscated, no source maps |
+| `tests/app.test.mjs` | Runs the built app end to end with a stand-in globe (needs `happy-dom`; skipped without it) |
 | `.github/workflows/deploy.yml` | Runs the gate, deploys to GitHub Pages, then fetches key URLs from the live site |
 
 First-party JavaScript is bundled, minified and obfuscated, with no source maps. Third-party libraries are included unmodified under their own licences: see [`site/THIRD_PARTY_NOTICES.md`](site/THIRD_PARTY_NOTICES.md).
