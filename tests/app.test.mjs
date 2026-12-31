@@ -117,6 +117,12 @@ test('base map: Esri failing falls back to the bundled map and says so; a slow a
   a.pending[2].ok('esri'); await wait();
   assert.equal(a.log.layers.length, 2);
   assert.equal(a.log.layers[1].url, 'https://tile.openstreetmap.org/');
+  // a late refusal changes neither the choice nor the message, and picking satellite twice adds it once
+  pick('satellite'); pick('osm'); await wait(); a.$('#toasts').replaceChildren();
+  a.pending[3].no(new Error('timeout')); await wait();
+  assert.equal(a.$('#imagery').value, 'osm'); assert.equal(a.$('#toasts').children.length, 0);
+  pick('satellite'); pick('offline'); pick('satellite'); a.pending[4].ok('esri'); a.pending[5].ok('esri'); await wait();
+  assert.deepEqual(a.log.layers, ['base', 'esri']);
   await a.close();
 });
 
